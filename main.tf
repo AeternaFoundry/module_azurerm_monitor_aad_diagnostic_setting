@@ -13,5 +13,15 @@ resource "azurerm_monitor_aad_diagnostic_setting" "monitor_aad_diagnostic_settin
       category = enabled_log.value.category
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
