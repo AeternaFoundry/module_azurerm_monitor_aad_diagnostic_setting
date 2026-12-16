@@ -49,6 +49,29 @@ EOT
     ])
     error_message = "The event hub name can contain only letters, numbers, periods (.), hyphens (-),and underscores (_), up to 50 characters, and it must begin and end with a letter or number."
   }
-  # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.monitor_aad_diagnostic_settings : (
+        v.eventhub_authorization_rule_id == null || (can(regex("^(/[^/]+/[^/]+)+$", v.eventhub_authorization_rule_id)))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.monitor_aad_diagnostic_settings : (
+        v.log_analytics_workspace_id == null || (can(regex("^(/[^/]+/[^/]+)+$", v.log_analytics_workspace_id)))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.monitor_aad_diagnostic_settings : (
+        v.storage_account_id == null || (can(regex("^(/[^/]+/[^/]+)+$", v.storage_account_id)))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
 }
 
